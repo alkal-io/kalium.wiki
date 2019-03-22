@@ -1,5 +1,5 @@
-Welcome to the kalium wiki!
+# Welcome to the kalium wiki!
 ***
 
-
-Quick Start
+## Quick Start
+### Installation 
