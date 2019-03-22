@@ -7,8 +7,9 @@ Once Kafka is installed you can connect Kalium to it using a Kalium-Kafka librar
 
 ## Adding Kalium-Kafka library to your project
 
-Kalium's Maven group ID is `io.alkal` and its artifact ID is `kalium-kafka`.
-To add a dependency on On using Maven, use the following:
+Kalium can be downloaded from Maven Central. Check this [link](https://mvnrepository.com/artifact/io.alkal/kalium-kafka) to find latest version.
+
+For Maven, add the following ```<dependency>``` in your pom.xml:
 
 ```xml
 <dependency>
@@ -18,7 +19,7 @@ To add a dependency on On using Maven, use the following:
 </dependency>
 ```
 
-To add a dependency using Gradle:
+For Gradle, add the following dependency to your build.gradle:
 
 ```gradle
 dependencies {
