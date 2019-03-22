@@ -17,7 +17,7 @@ To start using Kalium you need to define a **reaction** method to an Object Type
 
 Kalium provides two ways to define a reaction
 
-### Using reactor class
+### Using a reactor class
 A reactor class is a class with methods that are annotated with ```@On``` annotation. For example, the following reactor class has two methods that are annotated with ```@On```
 
 ``` java
