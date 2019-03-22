@@ -1,5 +1,3 @@
-# Adding Kalium to your project
-
 ## Prerequisites 
 Currently, Kalium has only an Apache Kafka implementation. To start using Kalium, you'll have to set up an Apache Kafka cluster. Follow the instructions [here](https://kafka.apache.org/quickstart) to install Kafka.
 
