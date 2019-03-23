@@ -77,3 +77,23 @@ Add the reactor to kalium and start reacting to ```Process``` objects using the 
 By adding a reactor to a kalium instance, your app can start reacting to objects that are posted to Kalium. **By design, each object will be processed by only one instance of a reactor class**. For instance, if you're trying to create a scalable Payment Processing service, using the logic provided in the example above, you can launch multiple instances of Kalium that uses the same reactor class, ```PaymentProcessor```. In such setup, a posted object of type ```Payment``` will be processed by only one Kalium instance.
 This is achieved by leveraging Kafka's Consumer Group concept under the hood.
 
+You can add as many different reactor instances as you like.
+
+### Using a lambda expression
+Simply by using ```.on(...)``` method you can define a reaction to an object of a particular type.
+```.on(...)``` should be called before starting kalium. Here's a simple example:
+
+``` java
+    Kalium kalium = Kalium.Builder()
+        .setQueue(new KaliumKafkaQueueAdapter("localhost:9092"))
+        .build();
+    kalium.on(Payment.class, payment -> {
+        // Do something with the payment, e.g. call Stripe to make the actual payment
+        payment.processed = true;
+        kalium.post(payment);
+    },"PAYMENT_PROCESSOR");
+
+    kalium.start()
+```
+
+In the example above, only one kalium instance and lambda expression will 
